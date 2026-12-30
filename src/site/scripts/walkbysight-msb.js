@@ -3,7 +3,7 @@
   if (window.WalkBySightMSB) return;
 
   // MSB chapter data: wldeh/bible-api, pinned to the commit that added MSB.
-  const DATA_ROOT = "https://cdn.jsdelivr.net/gh/wldeh/bible-api@5a56abfaa586c6a962b225048b21d22a35257747/bibles/en-msb/books";
+  const DATA_ROOT = "https://cdn.jsdelivr.net/gh/kdcokenny/bible-api@5a56abfaa586c6a962b225048b21d22a35257747/bibles/en-msb/books";
 
   const books = [
     ["Genesis","genesis","GEN",["gen","ge","gn"]],
