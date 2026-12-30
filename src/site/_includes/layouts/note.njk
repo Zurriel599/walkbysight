@@ -95,6 +95,6 @@ permalink: "notes/{{ page.fileSlug | slugify }}/"
     {% if contentClasses and "canvas-page" in contentClasses %}
       {%include "components/canvasScript.njk"%}
     {% endif %}
-    {% include "components/basesScript.njk" %}
+    {% include "components/basesScript.njk" %}\n    <script src="/scripts/walkbysight-msb.js" defer></script>
   </body>
 </html>
