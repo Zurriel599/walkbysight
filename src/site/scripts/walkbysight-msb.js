@@ -175,7 +175,7 @@
     const slug = anchor.dataset.slug;
     const chapter = Number(anchor.dataset.chapter);
     const start = Number(anchor.dataset.start);
-    const end = Number(anchor.dataset.end);
+    const end = Number(anchor.dataset.end);\n    const hasVerse = anchor.dataset.hasVerse === "true";
     box.querySelector(".wbs-msb-reference").textContent = anchor.dataset.reference;
     box.querySelector(".wbs-msb-body").textContent = "Loading MSB…";
     box.hidden = false;
@@ -183,7 +183,7 @@
 
     try {
       const verses = await loadChapter(slug, chapter);
-      const selected = verses.filter(v => Number(v.verse) >= start && Number(v.verse) <= end);
+      const selected = verses.filter(v => !hasVerse || (Number(v.verse) >= start && Number(v.verse) <= end));
       const body = box.querySelector(".wbs-msb-body");
       body.replaceChildren();
       if (!selected.length) {
@@ -247,7 +247,7 @@
         link.dataset.slug = book.slug;
         link.dataset.chapter = String(chapter);
         link.dataset.start = String(start);
-        link.dataset.end = String(end);
+        link.dataset.end = String(end);\n        link.dataset.hasVerse = String(Boolean(match[3]));
         link.dataset.reference = match[0];
         fragment.appendChild(link);
         lastIndex = match.index + match[0].length;
